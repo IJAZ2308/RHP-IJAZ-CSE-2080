@@ -1,93 +1,73 @@
-1. Check Lowercase (a-z)
+package skillrack;
+
 import java.util.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        char ch = sc.next().charAt(0);
 
-        if (ch >= 'a' && ch <= 'z')
-            System.out.println("Yes");
-        else
-            System.out.println("No");
-    }
-}
-2. Check Uppercase (A-Z)
-import java.util.*;
+    static int bfs(int[][] grid, int n, int m) {
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        char ch = sc.next().charAt(0);
+        if (grid[0][0] == 1 || grid[n-1][m-1] == 1)
+            return -1;
 
-        if (ch >= 'A' && ch <= 'Z')
-            System.out.println("Yes");
-        else
-            System.out.println("No");
-    }
-}
-3. Check Alphabet (a-z or A-Z)
-import java.util.*;
+        boolean[][] visited = new boolean[n][m];
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        char ch = sc.next().charAt(0);
+        int[] dr = {-1, 1, 0, 0};
+        int[] dc = {0, 0, -1, 1};
 
-        if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))
-            System.out.println("Yes");
-        else
-            System.out.println("No");
-    }
-}
-4. Check Digit (0-9)
-import java.util.*;
+        Queue<int[]> q = new LinkedList<>();
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        char ch = sc.next().charAt(0);
+        q.add(new int[]{0, 0, 0});
+        visited[0][0] = true;
 
-        if (ch >= '0' && ch <= '9')
-            System.out.println("Yes");
-        else
-            System.out.println("No");
-    }
-}
-5. Check Alphanumeric (a-z, A-Z, 0-9)
-import java.util.*;
+        while (!q.isEmpty()) {
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        char ch = sc.next().charAt(0);
+            int[] curr = q.poll();
 
-        if ((ch >= 'a' && ch <= 'z') ||
-            (ch >= 'A' && ch <= 'Z') ||
-            (ch >= '0' && ch <= '9'))
-            System.out.println("Yes");
-        else
-            System.out.println("No");
-    }
-}
-6. Check Entire String Contains Only a-z
-import java.util.*;
+            int r = curr[0];
+            int c = curr[1];
+            int steps = curr[2];
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String s = sc.next();
+            if (r == n-1 && c == m-1)
+                return steps;
 
-        boolean ok = true;
+            for (int i = 0; i < 4; i++) {
 
-        for (int i = 0; i < s.length(); i++) {
-            char ch = s.charAt(i);
-            if (!(ch >= 'a' && ch <= 'z')) {
-                ok = false;
-                break;
+                int nr = r + dr[i];
+                int nc = c + dc[i];
+
+                if (nr >= 0 && nr < n &&
+                    nc >= 0 && nc < m &&
+                    grid[nr][nc] == 0 &&
+                    !visited[nr][nc]) {
+
+                    visited[nr][nc] = true;
+
+                    q.add(new int[]{nr, nc, steps + 1});
+                }
             }
         }
 
-        System.out.println(ok ? "Yes" : "No");
+        return -1;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+
+        int[][] grid = new int[n][m];
+
+        
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                grid[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.println(bfs(grid, n, m));
+
+        sc.close();
     }
 }
